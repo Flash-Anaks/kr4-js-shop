@@ -11,6 +11,7 @@
 
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Учебный интернет-магазин">
@@ -58,6 +59,7 @@
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current">Каталог</span>
+      <p class="cart-counter" aria-live="polite">В корзине: 0</p>
     </nav>
 
     <section class="section js-check" aria-labelledby="js-check-title">
@@ -77,99 +79,49 @@
     </section>
 
     <section class="catalog-layout">
-      <aside class="catalog-filters">
-        <h2>Фильтры</h2>
-
-        <form class="filters-form" action="#" method="get">
-          <fieldset>
-            <legend>Категория</legend>
-
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Цена</legend>
-
-            <label for="price-from">От</label>
-            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-            <label for="price-to">До</label>
-            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-
-          <button class="button" type="submit">Применить</button>
-        </form>
-      </aside>
+      
 
       <section class="catalog-products">
         <h2>Список товаров</h2>
+        <section class="catalog-filters" aria-label="Управление каталогом">
+          <div class="filters-form">
+            <label for="catalog-search">Поиск товара</label>
+            <input
+              id="catalog-search"
+              class="catalog-controls__input"
+              type="search"
+              placeholder="Введите название товара"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="catalog-controls__group">
+            <label for="category-filter">Персонаж</label>
+            <select id="category-filter" class="catalog-controls__select">
+              <option value="all">Все персонажи</option>
+              <option value="kyle">Кайл</option>
+              <option value="kenny">Кенни</option>
+              <option value="stan">Стэн</option>
+            </select>
+          </div>
+
+          <div class="catalog-controls__group">
+            <label for="sort-select">Сортировка</label>
+            <select id="sort-select" class="catalog-controls__select">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию А-Я</option>
+            </select>
+          </div>
+        </section>
+
+        <p class="catalog-count" aria-live="polite"></p>
+        <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+
 
         <div class="products-grid">
-          <article class="product-card product-card">
-            <div class="product-card__image-container"><img class="product-card__image" src="images/377adab44aed2e738bd4cde7fe57b68b87d6267f4cfb_16_9.webp" loading="lazy" alt="Кайл"></div>
-            <h3 class="product-card__title">Кайл</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <button 
-              class="button product-card__button" 
-              type="button" 
-              data-product="Товар 1">
-              Заказать
-            </button>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__image-container"><img
-                src="images/9360_big-480.jpg"
-                srcset="images/9360_big-480.jpg 480w,
-                        images/9360_big-640.jpg 640w,
-                        images/9360_big-960.jpg 960w"
-                sizes="(max-width: 639px) 200px,
-                        (max-width: 1023px) 200px,
-                        200px"
-                alt="Кенни"
-                width="640"
-                height="480"
-                loading="lazy"
-                class="product-card__image"
-                >
-            </div>
-            <h3 class="product-card__title">Кенни</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <button 
-              class="button product-card__button" 
-              type="button" 
-              data-product="Товар 1">
-              Заказать
-            </button>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__image-container"><img class="product-card__image" src="images/images.jpg" loading="lazy" alt="Стэн"></div>
-            <h3 class="product-card__title">Стэн</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <button 
-              class="button product-card__button" 
-              type="button" 
-              data-product="Товар 1">
-              Заказать
-            </button>
-          </article>
+          <!-- Тут вставляются данные из data.js лол -->
         </div>
       </section>
     </section>
