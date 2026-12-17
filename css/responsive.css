@@ -137,7 +137,7 @@ body {
 
 @media (min-width: 1024px) {
   .catalog-layout {
-    grid-template-columns: 280px minmax(0, 1fr);
+    /* grid-template-columns: 280px minmax(0, 1fr); */
     align-items: start;
   }
 

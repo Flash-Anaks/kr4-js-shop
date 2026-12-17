@@ -263,5 +263,3 @@ function getPreparedProducts(products, query, category, sortDirection) {
 const preparedProducts = getPreparedProducts(products, 'ко', 'kitchen', 'asc');
 
 console.table(preparedProducts);
-
-
